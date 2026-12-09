@@ -1,0 +1,60 @@
+1
+00:00:00,650 --> 00:00:05,899
+In 2024, fields past their production peak supplied about eighty percent of the world’s oil.
+2024 年，已过产量峰值的油田贡献了全球约八成石油产量。
+
+2
+00:00:05,969 --> 00:00:11,995
+In many mature fields, operators inject water to sustain pressure and move oil toward producing wells.
+许多成熟油田通过注水维持地层压力，并将原油驱向生产井。
+
+3
+00:00:12,215 --> 00:00:17,509
+But water follows the paths of least resistance, and a fault can redirect or block its movement.
+但注入水会优先沿阻力较小的路径流动，断层则可能改变流向或阻断通道。
+
+4
+00:00:17,579 --> 00:00:22,902
+More injection at one well can send more water to a nearby producer while leaving oil elsewhere unswept.
+提高一口井的注水量，可能使邻井产水增加，而其他区域的剩余油仍未被波及。
+
+5
+00:00:23,122 --> 00:00:28,371
+Geologists, reservoir engineers, and production teams each see a different part of that decision.
+地质、油藏和生产团队各自掌握决策所需的一部分证据。
+
+6
+00:00:28,441 --> 00:00:33,832
+Bringing those perspectives together is hard when every trial schedule needs an expensive flow simulation.
+如果每个试验方案都需要耗时的流动模拟，就更难把各学科的判断放到一起比较。
+
+7
+00:00:33,902 --> 00:00:39,494
+A simulator estimates what a given schedule will do, but it does not tell the team which schedule to try next.
+模拟器能预测给定方案的响应，但下一套值得尝试的方案仍需团队判断。
+
+8
+00:00:39,714 --> 00:00:46,424
+So how can a team turn separate pieces of evidence into a feasible schedule, then use simulated responses to revise it?
+那么，团队如何把分散的证据转成可行的注水方案，再根据模拟反馈加以修订？
+
+9
+00:00:46,644 --> 00:00:53,363
+Gaia-MAT organizes that decision as a closed loop. Specialist agents read different evidence about the same reservoir.
+Gaia-MAT 将决策组织成闭环。各专业智能体读取同一油藏的不同证据。
+
+10
+00:00:53,433 --> 00:00:59,645
+A synthesis agent reconciles their proposals, and a fast surrogate screens candidate injection schedules.
+综合智能体协调各方提案，由快速代理模型对候选注水制度进行初筛。
+
+11
+00:00:59,715 --> 00:01:03,301
+A full-physics flow simulator then checks the shortlisted plans.
+随后，由全物理流动模拟器核查入围方案。
+
+12
+00:01:03,371 --> 00:01:09,532
+Those simulated responses inform the next round, so that each revision can be traced back to a physical check.
+模拟响应反馈给下一轮，让每次修订都有可追溯的物理核查依据。
+

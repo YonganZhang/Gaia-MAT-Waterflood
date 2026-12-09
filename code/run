@@ -1,0 +1,9 @@
+#!/bin/sh
+set -eu
+code_dir=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+data_dir=${CAPSULE_DATA:-"$code_dir/../data"}
+results_dir=${CAPSULE_RESULTS:-"$code_dir/../results"}
+mkdir -p "$results_dir"
+python3 "$code_dir/verify.py" "$data_dir" "$results_dir/verification.json"
+python3 "$code_dir/evaluate_surrogate.py" "$data_dir/surrogate_candidates.csv" > "$results_dir/surrogate_evaluation.json"
+cat "$results_dir/surrogate_evaluation.json"

@@ -1,0 +1,40 @@
+cff-version: 1.2.0
+message: "If you use this release, please cite the accompanying manuscript."
+type: software
+title: "Gaia-MAT Norne verification kit"
+version: 1.0.0
+license: MIT
+authors:
+  - given-names: Yongan
+    family-names: Zhang
+  - given-names: Yitao
+    family-names: Yu
+  - given-names: Youzhuang
+    family-names: Sun
+  - given-names: An
+    family-names: Gong
+  - given-names: Yizheng
+    family-names: Li
+  - given-names: Yuntian
+    family-names: Chen
+  - given-names: Zhangxing
+    family-names: Chen
+preferred-citation:
+  type: unpublished
+  title: "Physics-guided multi-agent collaboration with Gaia-MAT for waterflooded reservoir development optimization"
+  year: 2026
+  authors:
+    - given-names: Yongan
+      family-names: Zhang
+    - given-names: Yitao
+      family-names: Yu
+    - given-names: Youzhuang
+      family-names: Sun
+    - given-names: An
+      family-names: Gong
+    - given-names: Yizheng
+      family-names: Li
+    - given-names: Yuntian
+      family-names: Chen
+    - given-names: Zhangxing
+      family-names: Chen

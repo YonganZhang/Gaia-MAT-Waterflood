@@ -1,0 +1,165 @@
+{
+  "title": "Physics-guided multi-agent collaboration with Gaia-MAT for waterflooded reservoir development optimization — Norne verification dataset and code",
+  "authors": [
+    {
+      "name": "Yongan Zhang"
+    },
+    {
+      "name": "Yitao Yu"
+    },
+    {
+      "name": "Youzhuang Sun"
+    },
+    {
+      "name": "An Gong"
+    },
+    {
+      "name": "Yizheng Li"
+    },
+    {
+      "name": "Yuntian Chen"
+    },
+    {
+      "name": "Zhangxing Chen"
+    }
+  ],
+  "description": "Table 2 benchmark evidence, normalized OPM Flow trajectories and run events, paired surrogate candidate outputs, and code for economic, pumping-scenario and surrogate verification. The diagnostic scripts reproduce the verification from archived outputs.",
+  "keywords": [
+    "Gaia-MAT",
+    "Norne",
+    "waterflooding",
+    "reservoir simulation",
+    "OPM Flow",
+    "multi-agent systems",
+    "surrogate evaluation"
+  ],
+  "license": {
+    "code": "MIT",
+    "database": "ODbL-1.0",
+    "database_contents": "DbCL-1.0",
+    "scope": "See LICENSE and data/LICENSES/scope.md. Figure attribution and illustration disclosure are in README.md."
+  },
+  "version": 1,
+  "archive": {
+    "name": "Figshare_Gaia-MAT_Dataset_and_Code_v1.zip",
+    "bytes": 1468610,
+    "sha256": "6249594b760afd6549f46f9b285229b19ae1064b740bafabb6e1e7ec11b281ba"
+  },
+  "file_manifest": [
+    {
+      "path": "CITATION.cff",
+      "bytes": 1055,
+      "sha256": "693343ef44515b852ccf4a8ab537148f6fe7a172386afad8b4b9bd55df0ac0a9"
+    },
+    {
+      "path": "LICENSE",
+      "bytes": 1069,
+      "sha256": "116737facc7a77f801d392e8f0a98c4c369b49679768201d3dbe98335875b1b0"
+    },
+    {
+      "path": "README.md",
+      "bytes": 3332,
+      "sha256": "5f60d5c88531be7ce02c407bead504d47f33c5736508723df5c37e36397b63f8"
+    },
+    {
+      "path": "assets/benchmark.svg",
+      "bytes": 264,
+      "sha256": "2f30a3e00d9fbcab54d2a3fd7008c2ca0a90649baeface0cdb4c7ab9f681bc1a"
+    },
+    {
+      "path": "assets/fig1.png",
+      "bytes": 1415765,
+      "sha256": "071ea5d3cb609b0ccf23933524e394db3c4bfb019573c650c4bf667033060e17"
+    },
+    {
+      "path": "assets/hero_banner.svg",
+      "bytes": 1953,
+      "sha256": "1947e929b5139b2ae92ccce95a2a78dca9748815c84375a51c3db59c60ab2851"
+    },
+    {
+      "path": "assets/license.svg",
+      "bytes": 264,
+      "sha256": "af48ea40e64b30b722f868308b01aef50f8cb7c7569f02db5a166a758e79ed77"
+    },
+    {
+      "path": "assets/reproduce.svg",
+      "bytes": 278,
+      "sha256": "b76b1b6a77441f6428f6abcad04a4c8aedace1056afcd83bc50292122061f6ae"
+    },
+    {
+      "path": "code/LICENSE",
+      "bytes": 1069,
+      "sha256": "116737facc7a77f801d392e8f0a98c4c369b49679768201d3dbe98335875b1b0"
+    },
+    {
+      "path": "code/evaluate_surrogate.py",
+      "bytes": 1087,
+      "sha256": "3d06af36561cccd194a46b9890a877a7ad70429374c3a509197d16b21122dae6"
+    },
+    {
+      "path": "code/run",
+      "bytes": 439,
+      "sha256": "44eb756ac7f6ef6093da7313f793955e00ef73108eb38c19badb9471472222bc"
+    },
+    {
+      "path": "code/verify.py",
+      "bytes": 4703,
+      "sha256": "c8224f4aed767a235a23dd7ba36f6488f0f52e5a18f4c06c8f2f5bbd19d7ca98"
+    },
+    {
+      "path": "data/LICENSES/dbcl-10.txt",
+      "bytes": 2374,
+      "sha256": "3cbfa990f26df856c6a7d3fff3d1f236e3b0165b1e8257ca0d00f15758754f81"
+    },
+    {
+      "path": "data/LICENSES/odbl-10.txt",
+      "bytes": 25279,
+      "sha256": "1d553feead201a7619788171b43cca12675e82d70b197aa45795986bb8603e72"
+    },
+    {
+      "path": "data/LICENSES/scope.md",
+      "bytes": 958,
+      "sha256": "fcb9815f22d9fb50d85637fe067c55316415860cfe75612af9631ae3bd143285"
+    },
+    {
+      "path": "data/README.md",
+      "bytes": 1721,
+      "sha256": "af3cf8f0ae34120c204d1be50a122ec0d073b3a3f4618808244a82298fc923eb"
+    },
+    {
+      "path": "data/benchmark_sources.json",
+      "bytes": 6439,
+      "sha256": "073efc342f1a96f4fc6d6bdf8e203d58ed0178a10b0935db657f0386dc6adca9"
+    },
+    {
+      "path": "data/opm_trajectories.csv",
+      "bytes": 122335,
+      "sha256": "69384c7c8666c1cc07be50296c49f7181742e6d972fe2c068f86bf1bca7acd25"
+    },
+    {
+      "path": "data/run_events.jsonl",
+      "bytes": 28987,
+      "sha256": "ad99bfb3b0d359d49037227eff199be8f7c977201471ea15c93f17872065c5ac"
+    },
+    {
+      "path": "data/source_provenance.json",
+      "bytes": 358,
+      "sha256": "8f8cf8ae073cfbdfa8a5772e4c0fb2f11613dbb4f475f3041cad7ce9b4c41ae5"
+    },
+    {
+      "path": "data/surrogate_candidates.csv",
+      "bytes": 937,
+      "sha256": "c376cf431fbd6cb8960e3d30f0ac586a8a5959144dc72bce2d0d4fec6a6c48b6"
+    },
+    {
+      "path": "data/table2.csv",
+      "bytes": 834,
+      "sha256": "398683b233529da752a3be8e45cbb8b60e8aa6b9be519f836f7d15229b9d5095"
+    },
+    {
+      "path": "requirements.txt",
+      "bytes": 28,
+      "sha256": "5a81cde5d4f409222788b0a0da88fff0acdb160f45ab8839d9661cff6aa10424"
+    }
+  ]
+}

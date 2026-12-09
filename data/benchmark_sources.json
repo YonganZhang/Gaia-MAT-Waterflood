@@ -1,0 +1,298 @@
+{
+  "non_agent": {
+    "B2_uniform_1D": {
+      "dims": 1,
+      "sims_full_sweep": 7,
+      "delta_npv8_m": 62.621,
+      "delta_oil_pct": 10.342,
+      "delta_water_pct": 19.62,
+      "note": "1D uniform scaling across 7 log-multipliers (-0.12 to +0.12); best feasible at +0.08 (+62.62 M$, +10.34% oil, +19.62% water)."
+    },
+    "BG_stage_greedy_24D": {
+      "dims": 24,
+      "sims_stage1": 5,
+      "stage1_delta_npv8_m": 42.25,
+      "stage1_delta_water_pct": 1.555,
+      "sims_full_sweep": 31,
+      "full_feasible_v3_npv8_m": 272.372,
+      "full_feasible_v3_water_pct": 19.878,
+      "full_unconstrained_v2_npv8_m": 293.518,
+      "full_unconstrained_v2_water_pct": 76.428,
+      "note": "Coordinate stage-wise greedy search: 5-sim Stage 1 reaches +42.25 M$; full 31-sim feasible sweep (v3) reaches +272.37 M$ (+19.88% water); unconstrained v2 (+293.52 M$) violates water cap at +76.43% water."
+    },
+    "B4_random_24D": {
+      "dims": 24,
+      "best_of_3_v2_npv8_m": 247.014,
+      "best_of_3_v2_oil_pct": 18.812,
+      "best_of_3_v2_water_pct": 24.428,
+      "pool_220_feasible_q90_npv8_m": 201.946,
+      "top_frontloading_bin_q90_npv8_m": 331.321,
+      "note": "24D random search: 3-sim best in bl_B4_v2 reaches +247.01 M$ (+24.43% water); 90th percentile across the 220-case feasible non-agent archive pool is +201.95 M$ (+331.32 M$ in the highest front-loading sub-bin)."
+    },
+    "Surrogate_40start_24D": {
+      "n_candidates": 10,
+      "surrogate_rank1_pick_npv8_m": 14.706,
+      "delta_npv8_m": {
+        "n": 10,
+        "mean": 26.686,
+        "sd": 5.569,
+        "median": 26.598,
+        "iqr": 4.404,
+        "min": 14.706,
+        "max": 34.105,
+        "values": [
+          14.706,
+          23.414,
+          34.105,
+          28.778,
+          24.965,
+          29.439,
+          24.882,
+          24.865,
+          33.467,
+          28.232
+        ]
+      },
+      "delta_oil_pct": {
+        "n": 10,
+        "mean": 1.291,
+        "sd": 0.24,
+        "median": 1.248,
+        "iqr": 0.398,
+        "min": 0.979,
+        "max": 1.66,
+        "values": [
+          0.979,
+          1.061,
+          1.66,
+          1.51,
+          1.276,
+          1.22,
+          1.397,
+          1.057,
+          1.596,
+          1.153
+        ]
+      },
+      "delta_water_pct": {
+        "n": 10,
+        "mean": -0.002,
+        "sd": 0.018,
+        "median": 0.001,
+        "iqr": 0.01,
+        "min": -0.031,
+        "max": 0.029,
+        "values": [
+          0.029,
+          -0.03,
+          -0.0,
+          0.006,
+          0.001,
+          0.001,
+          -0.031,
+          0.007,
+          0.006,
+          -0.006
+        ]
+      }
+    }
+  },
+  "cohorts": {
+    "full7": {
+      "delta_npv8_m": {
+        "n": 10,
+        "mean": 512.155,
+        "sd": 29.945,
+        "median": 522.87,
+        "iqr": 17.659,
+        "min": 432.706,
+        "max": 538.583,
+        "values": [
+          526.594,
+          511.626,
+          502.769,
+          538.583,
+          432.706,
+          529.16,
+          526.396,
+          519.422,
+          526.318,
+          507.972
+        ]
+      },
+      "delta_oil_pct": {
+        "n": 10,
+        "mean": 11.634,
+        "sd": 1.757,
+        "median": 12.072,
+        "iqr": 1.883,
+        "min": 8.087,
+        "max": 14.338,
+        "values": [
+          12.386,
+          13.103,
+          12.17,
+          11.284,
+          8.087,
+          12.509,
+          10.365,
+          14.338,
+          11.974,
+          10.128
+        ]
+      },
+      "delta_water_pct": {
+        "n": 10,
+        "mean": -10.579,
+        "sd": 3.328,
+        "median": -10.181,
+        "iqr": 5.082,
+        "min": -15.365,
+        "max": -5.118,
+        "values": [
+          -9.828,
+          -7.512,
+          -7.317,
+          -13.379,
+          -12.556,
+          -10.064,
+          -15.365,
+          -5.118,
+          -10.299,
+          -14.353
+        ]
+      }
+    },
+    "data5": {
+      "delta_npv8_m": {
+        "n": 10,
+        "mean": 507.941,
+        "sd": 20.276,
+        "median": 511.167,
+        "iqr": 34.37,
+        "min": 479.061,
+        "max": 537.077,
+        "values": [
+          490.587,
+          515.152,
+          528.524,
+          486.706,
+          479.061,
+          537.077,
+          489.706,
+          507.182,
+          519.525,
+          525.887
+        ]
+      },
+      "delta_oil_pct": {
+        "n": 10,
+        "mean": 10.607,
+        "sd": 1.453,
+        "median": 10.584,
+        "iqr": 2.271,
+        "min": 8.08,
+        "max": 12.561,
+        "values": [
+          11.158,
+          12.086,
+          11.248,
+          8.08,
+          9.508,
+          12.135,
+          10.009,
+          9.897,
+          9.391,
+          12.561
+        ]
+      },
+      "delta_water_pct": {
+        "n": 10,
+        "mean": -12.678,
+        "sd": 3.041,
+        "median": -12.817,
+        "iqr": 4.276,
+        "min": -17.613,
+        "max": -8.896,
+        "values": [
+          -9.44,
+          -8.896,
+          -12.865,
+          -17.613,
+          -12.769,
+          -11.471,
+          -13.173,
+          -14.574,
+          -16.767,
+          -9.212
+        ]
+      }
+    },
+    "one1": {
+      "delta_npv8_m": {
+        "n": 10,
+        "mean": 295.434,
+        "sd": 63.662,
+        "median": 306.538,
+        "iqr": 63.797,
+        "min": 176.226,
+        "max": 389.909,
+        "values": [
+          279.434,
+          212.757,
+          341.597,
+          309.364,
+          337.189,
+          333.877,
+          389.909,
+          176.226,
+          270.274,
+          303.713
+        ]
+      },
+      "delta_oil_pct": {
+        "n": 10,
+        "mean": 3.186,
+        "sd": 2.683,
+        "median": 3.829,
+        "iqr": 4.192,
+        "min": -1.231,
+        "max": 7.313,
+        "values": [
+          7.313,
+          4.353,
+          5.17,
+          1.756,
+          0.523,
+          3.305,
+          4.774,
+          0.586,
+          -1.231,
+          5.31
+        ]
+      },
+      "delta_water_pct": {
+        "n": 10,
+        "mean": -12.972,
+        "sd": 7.308,
+        "median": -13.479,
+        "iqr": 8.667,
+        "min": -23.435,
+        "max": -1.257,
+        "values": [
+          -1.257,
+          -4.038,
+          -11.352,
+          -17.204,
+          -23.435,
+          -15.606,
+          -17.089,
+          -10.031,
+          -21.71,
+          -8.0
+        ]
+      }
+    }
+  },
+  "greedy_full_oil_sm3": 8655928.0
+}

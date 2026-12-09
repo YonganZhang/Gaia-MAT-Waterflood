@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="380" viewBox="0 0 1200 380" role="img" aria-labelledby="title desc">
+<title id="title">Gaia-MAT · Physics-guided reservoir development</title>
+<desc id="desc">Schematic flow paths connect injection and production wells. Pulses trace water movement.</desc>
+<defs>
+  <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#102a31"/><stop offset="1" stop-color="#163d43"/></linearGradient>
+  <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#71aaa7" stroke-opacity=".15"/></pattern>
+  <path id="upper" d="M680 221 C760 97 833 108 905 167 S1025 182 1100 89"/>
+  <path id="lower" d="M680 221 C783 287 832 264 912 219 S1003 237 1100 277"/>
+</defs>
+<style>
+.pulse { animation: flow 3s linear infinite; stroke-dasharray: 10 115; }
+.delay { animation-delay: -1.3s; }
+@keyframes flow { to { stroke-dashoffset: -250; } }
+@media(prefers-reduced-motion: reduce) { .pulse { animation:none; } }
+</style>
+<rect width="1200" height="380" rx="22" fill="url(#bg)"/>
+<rect x="623" y="42" width="520" height="296" rx="18" fill="url(#grid)"/>
+<g fill="none" stroke-linecap="round">
+ <use href="#upper" stroke="#4e8d8b" stroke-width="3"/>
+ <use href="#lower" stroke="#4e8d8b" stroke-width="3"/>
+ <use class="pulse" href="#upper" stroke="#abf3cf" stroke-width="5"/>
+ <use class="pulse delay" href="#lower" stroke="#abf3cf" stroke-width="5"/>
+</g>
+<g fill="#f4c878" stroke="#102a31" stroke-width="3"><circle cx="680" cy="221" r="11"/><circle cx="1100" cy="89" r="10"/><circle cx="1100" cy="277" r="10"/></g>
+<g font-family="Inter, Arial, sans-serif">
+ <text x="72" y="114" font-size="20" letter-spacing="4" fill="#abf3cf">NORNE RESERVOIR BENCHMARK</text>
+ <text x="68" y="210" font-size="91" font-weight="700" fill="#fffdf4">Gaia-MAT</text>
+ <text x="72" y="262" font-size="29" fill="#d8ece7">Physics-guided waterflood optimization</text>
+</g>
+</svg>
