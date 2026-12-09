@@ -1,60 +1,160 @@
 1
-00:00:00,410 --> 00:00:05,502
-In 2024, fields past their production peak supplied about eighty percent of the world’s oil.
-2024 年，已过产量峰值的油田贡献了全球约八成石油产量。
+00:00:00,450 --> 00:00:00,945
+Today
+如今，全球七成以上的原油来自已越过产量高峰的成熟油田。
 
 2
-00:00:05,990 --> 00:00:11,851
-In many mature fields, operators inject water to sustain pressure and move oil toward producing wells.
-许多成熟油田通过注水维持地层压力，并将原油驱向生产井。
+00:00:00,945 --> 00:00:04,766
+more than seventy percent of the world's crude oil comes from mature fields
+如今，全球七成以上的原油来自已越过产量高峰的成熟油田。
 
 3
-00:00:13,035 --> 00:00:18,187
-But water follows the paths of least resistance, and a fault can redirect or block its movement.
-但注入水会优先沿阻力较小的路径流动，断层则可能改变流向或阻断通道。
+00:00:04,766 --> 00:00:06,382
+already past their production peak
+如今，全球七成以上的原油来自已越过产量高峰的成熟油田。
 
 4
-00:00:18,687 --> 00:00:23,851
-More injection at one well can send more water to a nearby producer while leaving oil elsewhere unswept.
-提高一口井的注水量，可能使邻井产水增加，而其他区域的剩余油仍未被波及。
+00:00:07,134 --> 00:00:08,242
+To keep them flowing
+为了稳产，油田向地下注水，把剩余原油推向生产井。
 
 5
-00:00:25,035 --> 00:00:30,115
-Geologists, reservoir engineers, and production teams each see a different part of that decision.
-地质、油藏和生产团队各自掌握决策所需的一部分证据。
+00:00:08,242 --> 00:00:11,674
+operators inject water to push the remaining oil toward producing wells
+为了稳产，油田向地下注水，把剩余原油推向生产井。
 
 6
-00:00:30,615 --> 00:00:35,839
-Bringing those perspectives together is hard when every trial schedule needs an expensive flow simulation.
-如果每个试验方案都需要耗时的流动模拟，就更难把各学科的判断放到一起比较。
+00:00:12,933 --> 00:00:14,581
+But rock is never uniform
+但地层从不均匀。注入水总走阻力最小的路，沿高渗条带一路窜流。
 
 7
-00:00:36,339 --> 00:00:41,791
-A simulator estimates what a given schedule will do, but it does not tell the team which schedule to try next.
-模拟器能预测给定方案的响应，但下一套值得尝试的方案仍需团队判断。
+00:00:14,581 --> 00:00:16,798
+Water takes the path of least resistance
+但地层从不均匀。注入水总走阻力最小的路，沿高渗条带一路窜流。
 
 8
-00:00:42,993 --> 00:00:49,563
-So how can a team turn separate pieces of evidence into a feasible schedule, then use simulated responses to revise it?
-那么，团队如何把分散的证据转成可行的注水方案，再根据模拟反馈加以修订？
+00:00:16,798 --> 00:00:18,838
+racing along high-permeability streaks
+但地层从不均匀。注入水总走阻力最小的路，沿高渗条带一路窜流。
 
 9
-00:00:50,743 --> 00:00:57,323
-Gaia-MAT organizes that decision as a closed loop. Specialist agents read different evidence about the same reservoir.
-Gaia-MAT 将决策组织成闭环。各专业智能体读取同一油藏的不同证据。
+00:00:19,543 --> 00:00:21,253
+A fault redirects the flow
+断层改变了流向：一口井过早见水，别处的原油却被甩在身后。
 
 10
-00:00:57,811 --> 00:01:03,864
-A synthesis agent reconciles their proposals, and a fast surrogate screens candidate injection schedules.
-综合智能体协调各方提案，由快速代理模型对候选注水制度进行初筛。
+00:00:21,253 --> 00:00:24,378
+so one well floods early while oil elsewhere is left behind
+断层改变了流向：一口井过早见水，别处的原油却被甩在身后。
 
 11
-00:01:05,035 --> 00:01:08,468
-A full-physics flow simulator then checks the shortlisted plans.
-随后，由全物理流动模拟器核查入围方案。
+00:00:25,633 --> 00:00:28,876
+Choosing where the next barrel of water goes takes geophysics
+决定下一桶水注往哪里，需要地球物理、地质力学、油藏、生产与经济五类专业。
 
 12
-00:01:08,959 --> 00:01:14,976
-Those simulated responses inform the next round, so that each revision can be traced back to a physical check.
-模拟响应反馈给下一轮，让每次修订都有可追溯的物理核查依据。
+00:00:28,876 --> 00:00:29,984
+geomechanics
+决定下一桶水注往哪里，需要地球物理、地质力学、油藏、生产与经济五类专业。
+
+13
+00:00:29,984 --> 00:00:30,822
+reservoir
+决定下一桶水注往哪里，需要地球物理、地质力学、油藏、生产与经济五类专业。
+
+14
+00:00:30,822 --> 00:00:32,237
+production and economics
+决定下一桶水注往哪里，需要地球物理、地质力学、油藏、生产与经济五类专业。
+
+15
+00:00:32,939 --> 00:00:34,802
+Yet each team reads its own data
+可每个团队只读自己的数据，各自的建议很难汇进同一套方案。
+
+16
+00:00:34,802 --> 00:00:36,783
+and their advice rarely meets in one plan
+可每个团队只读自己的数据，各自的建议很难汇进同一套方案。
+
+17
+00:00:38,067 --> 00:00:41,675
+Testing any schedule means a full-physics simulation that can run for hours
+检验任何一套注水方案，都要跑一次全物理模拟，动辄数小时。
+
+18
+00:00:42,373 --> 00:00:45,132
+And the simulator only grades the plan you give it
+而模拟器只给你交上去的方案打分，从不告诉你下一套该试什么。
+
+19
+00:00:45,132 --> 00:00:46,559
+it never says what to try next
+而模拟器只给你交上去的方案打分，从不告诉你下一套该试什么。
+
+20
+00:00:47,833 --> 00:00:49,437
+So the core question is
+于是核心问题是：在有限的模拟预算下，如何把多学科物理推理、快速代理筛选与精确验证融进同一个闭环？
+
+21
+00:00:49,437 --> 00:00:51,276
+under a tight simulation budget
+于是核心问题是：在有限的模拟预算下，如何把多学科物理推理、快速代理筛选与精确验证融进同一个闭环？
+
+22
+00:00:51,276 --> 00:00:54,130
+how can we fuse multi-disciplinary physics reasoning
+于是核心问题是：在有限的模拟预算下，如何把多学科物理推理、快速代理筛选与精确验证融进同一个闭环？
+
+23
+00:00:54,130 --> 00:00:57,491
+fast surrogate screening and exact verification into one loop
+于是核心问题是：在有限的模拟预算下，如何把多学科物理推理、快速代理筛选与精确验证融进同一个闭环？
+
+24
+00:00:58,867 --> 00:01:01,140
+Gaia-MAT closes that loop with physics
+Gaia-MAT 用物理把闭环接上：七个专业智能体，即这五类再加连通性与约束，共同解读同一个油藏。
+
+25
+00:01:01,140 --> 00:01:02,767
+Seven specialist agents
+Gaia-MAT 用物理把闭环接上：七个专业智能体，即这五类再加连通性与约束，共同解读同一个油藏。
+
+26
+00:01:02,767 --> 00:01:05,291
+those five plus connectivity and constraints
+Gaia-MAT 用物理把闭环接上：七个专业智能体，即这五类再加连通性与约束，共同解读同一个油藏。
+
+27
+00:01:05,291 --> 00:01:06,411
+read the same reservoir
+Gaia-MAT 用物理把闭环接上：七个专业智能体，即这五类再加连通性与约束，共同解读同一个油藏。
+
+28
+00:01:07,109 --> 00:01:09,350
+A synthesis agent reconciles them
+综合智能体调和各方提案，Transformer 代理模型初筛候选方案，再由 OPM Flow 核验入围方案。
+
+29
+00:01:09,350 --> 00:01:11,814
+a Transformer surrogate screens candidates
+综合智能体调和各方提案，Transformer 代理模型初筛候选方案，再由 OPM Flow 核验入围方案。
+
+30
+00:01:11,814 --> 00:01:14,173
+and OPM Flow verifies the shortlist
+综合智能体调和各方提案，Transformer 代理模型初筛候选方案，再由 OPM Flow 核验入围方案。
+
+31
+00:01:14,871 --> 00:01:17,430
+Every verified result feeds the next round
+每轮核验结果回流到下一轮，让每个决策都能追溯到物理依据。
+
+32
+00:01:17,430 --> 00:01:19,494
+keeping each decision traceable to physics
+每轮核验结果回流到下一轮，让每个决策都能追溯到物理依据。
 
