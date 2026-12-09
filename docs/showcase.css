@@ -70,3 +70,5 @@ dialog::backdrop{background:#101b2be0}.lightbox-bar{display:flex;gap:.4rem;align
   h1{font-size:clamp(1.72rem,7.05vw,2.35rem);text-wrap:wrap}
   .actions .doi{font-size:.77rem}.actions .pill{gap:.3rem}
 }
+tbody tr[data-category]{cursor:pointer}
+@media(hover:hover){tbody tr[data-category]:hover{background:var(--tint)}}

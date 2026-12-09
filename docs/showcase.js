@@ -13,6 +13,9 @@ const rows = Array.from(rowsBody.querySelectorAll("tr[data-category]"), (row) =>
     toggle.lastElementChild.textContent = open ? "+" : "−";
     detail.hidden = open;
   });
+  row.addEventListener("click", (event) => {
+    if (!event.target.closest("button, a") && window.getSelection().isCollapsed) toggle.click();
+  });
   return { row, toggle, detail };
 });
 
