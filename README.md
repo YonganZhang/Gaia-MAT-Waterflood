@@ -5,6 +5,7 @@
 [![MIT code](assets/license.svg)](LICENSE)
 [![OPM Flow](assets/benchmark.svg)](#verified-norne-results)
 [![Archive verification](assets/reproduce.svg)](#quickstart)
+[![Figshare DOI reserved](https://img.shields.io/badge/Figshare-DOI_reserved-174f91)](https://doi.org/10.6084/m9.figshare.35263435)
 
 Yongan Zhang, Yitao Yu, Youzhuang Sun, An Gong, Yizheng Li, Yuntian Chen, Zhangxing Chen
 
@@ -46,6 +47,10 @@ python -m pip install -r requirements.txt
 ```
 
 The entry point checks Table 2, recomputes flat-price and pumping metrics, and evaluates archived surrogate predictions. It writes JSON to **results/**. See [data contents and rerun requirements](data/README.md).
+
+## Data archive
+
+The Figshare deposit is a draft with reserved DOI [10.6084/m9.figshare.35263435](https://doi.org/10.6084/m9.figshare.35263435). The repository includes the verification data and code.
 
 ## Citation
 
