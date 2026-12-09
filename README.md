@@ -1,4 +1,4 @@
-![Gaia-MAT schematic flow banner](assets/hero_banner.svg)
+<div align="center">
 
 # Physics-guided multi-agent collaboration with Gaia-MAT for waterflooded reservoir development optimization
 
@@ -7,7 +7,15 @@
 [![Archive verification](assets/reproduce.svg)](#quickstart)
 [![Figshare DOI reserved](https://img.shields.io/badge/Figshare-DOI_reserved-174f91)](https://doi.org/10.6084/m9.figshare.35263435)
 
-Yongan Zhang, Yitao Yu, Youzhuang Sun, An Gong, Yizheng Li, Yuntian Chen, Zhangxing Chen
+Yongan Zhang<sup>a,b,c</sup>, Yitao Yu<sup>d</sup>, Youzhuang Sun<sup>d</sup>, An Gong<sup>d</sup>, Yizheng Li<sup>a,c,*</sup>, Yuntian Chen<sup>c,e,*</sup>, Zhangxing Chen<sup>c,*</sup>
+
+[Project showcase and author affiliations](https://yonganzhang.github.io/Gaia-MAT-Waterflood/)
+
+**24D controls · 3 simulations per run · +US$512M mean ΔNPV₈ · 78.9 GWh / 35.5 kt CO₂ avoided in the pumping scenario**
+
+[![Gaia-MAT animated verification loop](docs/assets/overview_anim.svg)](https://yonganzhang.github.io/Gaia-MAT-Waterflood/#method)
+
+</div>
 
 ## Verified Norne results
 

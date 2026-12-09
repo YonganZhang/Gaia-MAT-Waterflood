@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 490" role="img" aria-labelledby="title desc">
+<title id="title">Gaia-MAT closed-loop workflow</title>
+<desc id="desc">Seven specialists feed a synthesis agent. A Fourier-PosNet surrogate ranks the schedules, and OPM Flow verifies the selected candidate. Verified feedback informs the next of three rounds.</desc>
+<style>
+:root{--paper:#f6f9ff;--panel:#fff;--edge:#c6d6ec;--ink:#132940;--muted:#46617a;--signal:#2271cf;--trace:#6f8cab;--period:12s}
+@media(prefers-color-scheme:dark){:root{--paper:#111c2d;--panel:#192b42;--edge:#37506d;--ink:#edf5ff;--muted:#b4cce6;--signal:#78baff;--trace:#8ca8c7}}
+rect.paper{fill:var(--paper)}.panel{fill:var(--panel);stroke:var(--edge);stroke-width:2}
+text{font-family:system-ui,sans-serif;fill:var(--ink)}.major{font-size:26px;font-weight:700}.minor{font-size:20px;fill:var(--muted)}.top{font-size:29px;font-weight:710}
+.link{stroke:var(--trace);stroke-width:3;fill:none}.feedback{stroke-dasharray:8 8}.lit{stroke:var(--signal);stroke-width:4;fill:none;opacity:0}
+.a{animation:scan-a var(--period) linear infinite}.b{animation:scan-b var(--period) linear infinite}.c{animation:scan-c var(--period) linear infinite}.d{animation:scan-d var(--period) linear infinite}
+@keyframes scan-a{0%,22%{opacity:1}25%,100%{opacity:0}}
+@keyframes scan-b{0%,18%,50%,100%{opacity:0}23%,46%{opacity:1}}
+@keyframes scan-c{0%,44%,76%,100%{opacity:0}49%,72%{opacity:1}}
+@keyframes scan-d{0%,70%,100%{opacity:0}75%,96%{opacity:1}}
+@media(prefers-reduced-motion:reduce){.lit{animation:none;opacity:0}}
+</style>
+<defs><marker id="arrow" viewBox="0 0 7 8" refX="6" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L7 4L0 8Z" fill="var(--trace)"/></marker></defs>
+<rect class="paper" width="840" height="490" rx="24"/>
+<text x="58" y="62" class="top">Gaia-MAT decision loop</text>
+<text x="58" y="94" class="minor">One full-physics verification in each of three rounds</text>
+<path class="link" d="M386 190H451" marker-end="url(#arrow)"/><path class="link" d="M612 246V297" marker-end="url(#arrow)"/><path class="link" d="M452 359H387" marker-end="url(#arrow)"/>
+<path class="link feedback" d="M78 360H47Q31 360 31 341V209Q31 190 50 190H77" marker-end="url(#arrow)"/>
+<g>
+ <rect class="panel" x="78" y="135" width="308" height="110" rx="16"/>
+ <text x="100" y="181" class="major">7 specialists</text><text x="100" y="214" class="minor">Role-specific diagnostics</text>
+ <rect class="panel" x="453" y="135" width="308" height="110" rx="16"/>
+ <text x="475" y="181" class="major">Synthesis</text><text x="475" y="214" class="minor">Resolve trade-offs</text>
+ <rect class="panel" x="453" y="304" width="308" height="110" rx="16"/>
+ <text x="475" y="350" class="major">Fourier-PosNet</text><text x="475" y="383" class="minor">Screen candidate controls</text>
+ <rect class="panel" x="78" y="304" width="308" height="110" rx="16"/>
+ <text x="100" y="350" class="major">OPM Flow</text><text x="100" y="383" class="minor">Verify realised performance</text>
+</g>
+<rect class="lit a" x="78" y="135" width="308" height="110" rx="16"/>
+<rect class="lit b" x="453" y="135" width="308" height="110" rx="16"/>
+<rect class="lit c" x="453" y="304" width="308" height="110" rx="16"/>
+<rect class="lit d" x="78" y="304" width="308" height="110" rx="16"/>
+<path class="lit d feedback" d="M78 360H47Q31 360 31 341V209Q31 190 50 190H77"/>
+<text x="79" y="451" class="minor">Simulator feedback updates the next round.</text>
+</svg>

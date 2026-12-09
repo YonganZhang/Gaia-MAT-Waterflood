@@ -1,78 +1,167 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Gaia-MAT · Norne waterflood optimization</title>
-<style>
-:root{color-scheme:light;--bg:#f6f4ed;--paper:#fffefa;--ink:#152e32;--muted:#435a5b;--teal:#18635a;--rule:#d8dfd5;--dark:#102e32}
-*{box-sizing:border-box}html{scroll-padding-top:5rem}body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.65 system-ui,sans-serif}a{color:var(--teal);text-underline-offset:.23em}a:focus-visible,input:focus-visible{outline:3px solid #ad6512;outline-offset:3px}
-.wrap{width:min(1160px,calc(100% - 3rem));margin:auto}nav{position:sticky;top:0;z-index:2;background:var(--paper);border-bottom:1px solid var(--rule)}nav .wrap{display:flex;align-items:center;gap:1.25rem;min-height:3.6rem;flex-wrap:wrap}nav a{color:var(--ink);text-decoration:none;font-size:.9rem}nav a:hover{text-decoration:underline}nav strong{margin-right:auto}
-.hero{background:var(--dark);color:#f9fcf5;padding:clamp(3rem,8vw,7rem) 0 3rem}.grid{display:grid;grid-template-columns:1.35fr 1fr;gap:clamp(2rem,5vw,5rem);align-items:center}.eyebrow{color:#a4d7bd;font-size:.83rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase}.hero p,.hero small{color:#dbe8e0}.hero h1{font:500 clamp(2.3rem,4.8vw,4.6rem)/1.04 Georgia,serif;letter-spacing:-.035em;margin:.6rem 0 1.25rem}.hero video{display:block;width:100%;aspect-ratio:16/9;background:#194449;border:1px solid #5d827e;border-radius:.5rem}.links{display:flex;gap:.65rem;flex-wrap:wrap;margin-top:1.5rem}.links a{background:#d9ebc5;color:#102e32;padding:.55rem .9rem;border-radius:.3rem;text-decoration:none;font-weight:650}
-main section{padding:clamp(2.75rem,6vw,5rem) 0;border-bottom:1px solid var(--rule)}h2{font:500 clamp(2rem,4vw,3.2rem)/1.1 Georgia,serif;letter-spacing:-.025em;margin:0 0 1.2rem}h3{font-size:1.15rem;margin:1.6rem 0 .4rem}p{margin-top:.5rem}.intro{max-width:77ch}.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--rule);border:1px solid var(--rule);margin:1.6rem 0}.metrics div{background:var(--paper);padding:1.25rem}.metrics strong{display:block;font:500 clamp(1.6rem,4vw,2.65rem)/1.15 Georgia,serif;color:var(--teal)}.metrics span{display:block;margin-top:.5rem;font-size:.92rem}.gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.25rem;margin-top:2rem}figure{margin:0;background:var(--paper);border:1px solid var(--rule);padding:1rem}figure img{width:100%;height:auto;display:block}figcaption{margin-top:.5rem;border-top:1px solid var(--rule);padding:.65rem .25rem 0;font-size:.89rem}figcaption p{color:var(--muted);margin-bottom:0}
-.table-frame{overflow-x:auto;border:1px solid var(--rule);margin-top:.75rem;background:var(--paper)}table{border-collapse:collapse;width:100%;min-width:680px;font-variant-numeric:tabular-nums;font-size:.91rem}th,td{padding:.6rem .7rem;border-bottom:1px solid var(--rule);text-align:right;vertical-align:middle}th:first-child{text-align:left}tbody th{font-weight:550}thead th{background:#e3ebe0}tbody tr:nth-child(even){background:#f2f5ee}input{font:inherit;padding:.42rem .65rem;border:1px solid #829a92;border-radius:.3rem;color:var(--ink);background:var(--paper);max-width:100%}pre{background:#e9eee5;padding:1rem;overflow:auto;border:1px solid var(--rule)}footer{padding:1.6rem 0;color:var(--muted)}[hidden]{display:none!important}
-@media(max-width:740px){.grid,.gallery,.metrics{grid-template-columns:1fr}.wrap{width:calc(100% - 2rem)}nav .wrap{gap:.35rem .85rem;padding:.4rem 0}nav strong{width:100%;line-height:1.1}nav a{font-size:.86rem;display:inline-flex;min-height:2rem;align-items:center}figure{padding:.55rem}figcaption{font-size:.94rem;line-height:1.5}.table-frame+p{margin-top:.85rem}}
-:root{--bg:#fff;--paper:#fff;--ink:#172333;--muted:#526072;--teal:#174f91;--rule:#dce3eb;--dark:#fff;--panel:#f4f7fc;--accent:#e7effb}
-body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif}
-nav{background:rgba(255,255,255,.95);backdrop-filter:blur(16px)}
-.hero{color:var(--ink);background:var(--bg);padding:2rem 0 0}
-.hero-card{padding:clamp(1.5rem,6vw,5.5rem);border-radius:2rem;background:radial-gradient(ellipse at 100% 0,#dceaff 0,transparent 60%),var(--panel);border:1px solid var(--rule)}
-.hero h1,h2{font-family:inherit;font-weight:700;line-height:1.04;letter-spacing:-.055em}
-.hero h1{max-width:24ch;font-size:clamp(1.95rem,4.85vw,4.5rem);margin:.6rem 0 1.35rem}
-.hero .eyebrow{color:var(--teal);letter-spacing:.01em;text-transform:none;font-size:1rem}
-.hero p,.hero small{color:var(--muted)}.hero .hero-summary{color:var(--ink);font-size:clamp(1rem,2.2vw,1.3rem);max-width:53ch}
-.links a{background:white;color:var(--teal);border:1px solid var(--rule);border-radius:100px;padding:.55rem 1rem}
-.links a.primary{background:var(--teal);color:white;border-color:var(--teal)}
-.doi{overflow-wrap:anywhere}.note{color:var(--muted);font-size:.92rem}.contributions{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
-.contributions article{background:var(--panel);border-radius:1.05rem;padding:1.4rem 1.65rem}.contributions h3{margin:0 0 .4rem;font-size:1.25rem;line-height:1.15}.contributions p{color:var(--muted);margin-bottom:0}
-#film video{display:block;width:100%;aspect-ratio:16/9;background:#101e2a;border-radius:1rem}
-figure{border-radius:1rem}figcaption{line-height:1.5}.metrics{border-radius:1rem;overflow:hidden}.metrics strong{font-family:inherit;font-weight:700}.table-frame{border-radius:.75rem}thead th{background:var(--accent)}tbody tr:nth-child(even){background:var(--panel)}pre{background:var(--panel);border-radius:.6rem}
-@media(max-width:740px){.hero-card{border-radius:1.25rem}.contributions{grid-template-columns:1fr}.links a{font-size:.9rem}nav a{font-size:.84rem;min-height:1.8rem;display:inline-flex;align-items:center}}
-
-</style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Explore Gaia-MAT, a physics-guided multi-agent framework for waterflood optimization on the Norne benchmark.">
+<title>Gaia-MAT | Physics-guided waterflood optimization</title>
+<link rel="stylesheet" href="showcase.css">
+<script src="showcase.js" defer></script>
 </head>
 <body>
-<nav aria-label="Sections"><div class="wrap"><strong><a href="#top">Gaia-MAT</a></strong><a href="#method">Method</a><a href="#film">Video</a><a href="#architecture">Figures</a><a href="#results">Benchmarks</a><a href="#reproduce">Reproduce</a></div></nav>
-<header class="hero" id="top"><div class="wrap hero-card">
-<p class="eyebrow">Gaia-MAT / Norne benchmark</p>
-<h1>Physics-guided multi-agent collaboration with Gaia-MAT for waterflooded reservoir development optimization</h1>
-<p class="authors">Yongan Zhang, Yitao Yu, Youzhuang Sun, An Gong, Yizheng Li, Yuntian Chen, Zhangxing Chen</p>
-<p class="hero-summary">Increase oil recovery with less injected water through specialist reasoning and three full-physics simulations per run.</p>
-<div class="links"><a class="primary" href="#film">Watch the overview</a><a href="https://github.com/YonganZhang/Gaia-MAT-Waterflood">GitHub repository</a><a class="doi" href="https://doi.org/10.6084/m9.figshare.35263435">Figshare DOI reserved · 10.6084/m9.figshare.35263435</a></div>
-</div></header>
-<main class="wrap">
-<section id="problem"><h2>Why optimize the waterflood?</h2><p class="intro">Early injection can accelerate oil displacement, while water moving along established high-permeability paths can raise pumping and handling costs. In the faulted Norne reservoir, Gaia-MAT optimizes when and where to inject across four wells and six stages. OPM Flow verifies realized production and injection under the reservoir's physical constraints.</p></section>
-<section id="method"><h2>Four contributions</h2><div class="contributions">
-<article><h3>Physics-guided search</h3><p>Specialists propose schedules. A Transformer screens them, and OPM Flow verifies each accepted result. The team beats archive lookup and matched-budget differential evolution.</p></article>
-<article><h3>Disciplinary division of labor</h3><p>Seven distinct roles use subsurface evidence and resolve conflicting priorities. The team exceeds the mean gain of a single agent given the same evidence.</p></article>
-<article><h3>Timing and well allocation</h3><p>Early support along strongly connected paths advances the oil bank. Late curtailment suppresses repeated water cycling under injectivity and bottom-hole pressure limits.</p></article>
-<article><h3>Robust engineering decisions</h3><p>Economic gains persist across three model backbones and 60 scenarios, with minute-scale runs. Fixed-price revaluation retains about 56% of the nominal gain.</p></article>
-</div></section>
-<section id="film"><h2>Gaia-MAT in 71 seconds</h2>
-<video controls playsinline preload="none" poster="assets/video_poster.png" src="assets/intro_video.mp4" aria-label="Gaia-MAT introduction with bilingual on-screen captions"></video>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <nav class="shell nav" aria-label="Project sections">
+    <a class="brand" href="#top">Gaia-MAT</a>
+    <div class="nav-links"><a href="#method">Method</a><a href="#benchmarks">Benchmarks</a><a href="#evidence">Figures</a><a href="#reproduce">Reproduce</a></div>
+  </nav>
+</header>
+<main id="main">
+<section class="shell hero" id="top" aria-labelledby="title">
+  <p class="kicker">Gaia-MAT / Norne reservoir benchmark</p>
+  <h1 id="title">Physics-guided multi-agent collaboration with Gaia-MAT for waterflooded reservoir development optimization</h1>
+  <p class="authors">Yongan Zhang<sup>a,b,c</sup>, Yitao Yu<sup>d</sup>, Youzhuang Sun<sup>d</sup>, An Gong<sup>d</sup>, Yizheng Li<sup>a,c,*</sup>, Yuntian Chen<sup>c,e,*</sup>, Zhangxing Chen<sup>c,*</sup></p>
+  <details class="affiliations"><summary>Author affiliations</summary>
+    <ul><li><sup>a</sup> State Key Laboratory of Climate Resilience for Coastal Cities, Department of Building Environment and Energy Engineering, The Hong Kong Polytechnic University, Hong Kong SAR, China</li>
+    <li><sup>b</sup> International Centre of Urban Energy Nexus, The Hong Kong Polytechnic University, Hong Kong SAR, China</li>
+    <li><sup>c</sup> Zhejiang Key Laboratory of Industrial Intelligence and Digital Twin, Eastern Institute of Technology, Ningbo, China</li>
+    <li><sup>d</sup> College of Computer Science and Technology, China University of Petroleum (East China), Qingdao, China</li>
+    <li><sup>e</sup> Ningbo Institute of Digital Twin, Eastern Institute of Technology, Ningbo, China</li>
+    <li><sup>*</sup> Corresponding authors. Yizheng Li is the submitting author.</li></ul>
+  </details>
+  <p class="hero-lede">Recover more oil with less injected water by combining specialist reasoning with a three-simulation verification loop.</p>
+  <div class="actions">
+    <a class="pill primary" href="https://github.com/YonganZhang/Gaia-MAT-Waterflood">GitHub</a>
+    <a class="pill" href="https://doi.org/10.6084/m9.figshare.35263435">Figshare DOI <span class="doi">10.6084/m9.figshare.35263435</span></a>
+    <a class="pill" href="assets/Gaia-MAT_Code_Ocean_capsule.zip" download>Code Ocean capsule</a>
+    <a class="pill" href="#citation">BibTeX</a>
+  </div>
+  <dl class="anchors">
+    <div><dt>24D</dt><dd>Injection controls</dd></div>
+    <div><dt>3</dt><dd>Simulations per run</dd></div>
+    <div><dt>+US$512M</dt><dd>Mean ΔNPV₈</dd></div>
+    <div><dt>78.9 GWh</dt><dd>35.5 kt CO₂ avoided<br><small>Pumping scenario estimate</small></dd></div>
+  </dl>
+  <figure class="theater">
+    <video controls playsinline preload="none" poster="assets/video_poster.png" src="assets/intro_video.mp4" aria-label="Gaia-MAT introduction with bilingual on-screen captions"></video>
+    <figcaption>Gaia-MAT in action</figcaption>
+  </figure>
 </section>
-<section id="architecture"><h2>Gaia-MAT architecture</h2><figure><a href="assets/fig1_editable_carbon.pdf"><img src="assets/fig1.png" alt="Figure 1. Specialist analysis, synthesis, surrogate screening and full-physics simulation"></a><figcaption><strong>Fig. 1 · Architecture and simulation loop</strong><p>Seven disciplinary evidence slices feed synthesis, Transformer surrogate screening and closed-loop OPM Flow verification. Specialist links are schematic. The schedule shows log₁₀ target-rate multipliers. Illustration elements were prepared with generative AI assistance.</p></figcaption></figure></section>
-<section id="results"><h2>Verified Norne results</h2><div class="metrics"><div><strong>+$512.15M</strong><span>Mean ΔNPV₈ across ten primary runs</span></div><div><strong>+11.63%</strong><span>Forecast cumulative oil</span></div><div><strong>−10.58%</strong><span>Forecast cumulative water injection</span></div></div>
-<p class="intro">Against the historical schedule, at three OPM Flow calls per primary run. The mean gain is US$286.64 million at a flat US$65.16/bbl. At 200 bar and 70% efficiency, the pumping scenario yields 7.94 kWh/m³, 78.9 GWh avoided and 35.5 kt CO₂ avoided at 0.45 kg CO₂/kWh.</p>
-<h3 id="benchmark">Table 2 · Comparative benchmarks and ablations</h3><p id="table-note">Economic values are best feasible ΔNPV₈ in million US dollars. Repeated-run statistics use incumbents. Calls counts new full-physics simulations per run unless indicated. Oil and water are changes relative to the historical schedule.</p>
-<label for="filter">Filter by method</label> <input type="search" id="filter" placeholder="e.g. Gaia-MAT" autocomplete="off"> <span aria-live="polite" id="match"></span>
-<div class="table-frame" tabindex="0" aria-label="Scrollable benchmark table"><table aria-labelledby="benchmark" aria-describedby="table-note"><thead><tr><th scope="col">Method</th><th scope="col">Calls</th><th scope="col">Mean</th><th scope="col">SD</th><th scope="col">Median</th><th scope="col">IQR</th><th scope="col">Oil (%)</th><th scope="col">Water (%)</th></tr></thead><tbody><tr><th scope="row">Uniform scaling (1D sweep)</th><td>7</td><td>+62.62</td><td>—</td><td>+62.62</td><td>—</td><td>+10.34</td><td>+19.62</td></tr><tr><th scope="row">Stage-wise greedy (Stage 1)</th><td>5</td><td>+42.25</td><td>—</td><td>+42.25</td><td>—</td><td>+1.70</td><td>+1.55</td></tr><tr><th scope="row">Stage-wise greedy (full sweep)</th><td>31</td><td>+272.37</td><td>—</td><td>+272.37</td><td>—</td><td>+15.51</td><td>+19.88</td></tr><tr><th scope="row">Random search (best of 3)</th><td>3</td><td>+247.01</td><td>—</td><td>+247.01</td><td>—</td><td>+18.81</td><td>+24.43</td></tr><tr><th scope="row">Non-agent pool (90th percentile)</th><td>—</td><td>+201.95</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr><tr><th scope="row">Pure surrogate (10 finalists)</th><td>41 total</td><td>+26.69</td><td>5.57</td><td>+26.60</td><td>4.40</td><td>+1.29</td><td>+0.00</td></tr><tr><th scope="row">Training archive lookup</th><td>0</td><td>+328.26</td><td>—</td><td>+328.26</td><td>—</td><td>+13.31</td><td>+9.09</td></tr><tr><th scope="row">Surrogate-assisted DE (5 seeds)</th><td>3</td><td>+448.64</td><td>17.69</td><td>+448.07</td><td>10.24</td><td>+20.83</td><td>+12.62</td></tr><tr><th scope="row">Reservoir-only agent (10 runs)</th><td>3</td><td>+295.43</td><td>63.66</td><td>+306.54</td><td>63.80</td><td>+3.19</td><td>-12.97</td></tr><tr><th scope="row">Gaia-MAT without subsurface priors (10 runs)</th><td>3</td><td>+507.94</td><td>20.28</td><td>+511.17</td><td>34.37</td><td>+10.61</td><td>-12.68</td></tr><tr><th scope="row">Gaia-MAT (10 runs)</th><td>3</td><td>+512.15</td><td>29.94</td><td>+522.87</td><td>17.66</td><td>+11.63</td><td>-10.58</td></tr></tbody></table></div><p><a href="assets/table2.csv" download>Download Table 2 (CSV)</a></p><div class="gallery"><figure><a href="assets/fig2.png"><img src="assets/fig2.png" alt="Fig. 2. Reservoir connectivity and economics"></a><figcaption>Fig. 2 · Reservoir connectivity and economics</figcaption></figure><figure><a href="assets/fig3.png"><img src="assets/fig3.png" alt="Fig. 3. Timing and well allocation"></a><figcaption>Fig. 3 · Timing and well allocation</figcaption></figure><figure><a href="assets/fig4.png"><img src="assets/fig4.png" alt="Fig. 4. Ablation and sensitivity"></a><figcaption>Fig. 4 · Ablation and sensitivity</figcaption></figure><figure><a href="assets/fig5.png"><img src="assets/fig5.png" alt="Fig. 5. Surrogate prediction and ranking"></a><figcaption>Fig. 5 · Surrogate prediction and ranking</figcaption></figure></div></section>
-<section id="reproduce"><h2>Reproduce the reported checks</h2><p class="intro">Run the archive checks to verify Table 2, reprice cumulative OPM Flow trajectories and evaluate paired surrogate predictions. The data notes describe the inputs needed to rerun the full workflow.</p>
-<ul><li><a class="doi" href="https://doi.org/10.6084/m9.figshare.35263435">Figshare DOI reserved · 10.6084/m9.figshare.35263435</a> <span class="note">The Figshare record is a draft.</span></li><li><a href="https://github.com/YonganZhang/Gaia-MAT-Waterflood">GitHub source and reproduction instructions</a></li><li><a href="assets/Gaia-MAT_Code_Ocean_capsule.zip" download>Download the Code Ocean capsule</a></li><li><a href="assets/Figshare_Gaia-MAT_Dataset_and_Code_v1.zip" download>Download the dataset and verification code</a></li><li><a href="assets/figshare_metadata.json">Read the archive manifest and checksums</a></li><li><a href="assets/reproduction-notes.txt">Read the data documentation</a></li><li><a href="https://github.com/OPM/opm-data/tree/master/norne">Open the Norne input-data repository</a></li></ul>
-<h3 id="citation">BibTeX</h3><pre><code>@unpublished{zhang2026gaiamat,
+<section class="method" id="method" aria-labelledby="method-title">
+  <div class="shell section-inner">
+    <h2 id="method-title">How Gaia-MAT works</h2>
+    <p class="lede">Seven specialists propose controls, a synthesis agent combines their evidence and a fast surrogate screens candidates. OPM Flow checks the selected schedule in each of three rounds.</p>
+    <figure class="overview"><img src="assets/overview_anim.svg" alt="Seven specialist roles feed synthesis, Fourier-PosNet screening and three rounds of OPM Flow verification. Simulator feedback informs the next round."></figure>
+    <div class="innovations">
+      <article><h3>Physics-guided optimization</h3><p>The closed loop beats archive lookup and matched-budget differential evolution. Only simulator-verified schedules become incumbents.</p></article>
+      <article><h3>Structured division of labor</h3><p>Seven role-specific diagnostics and subsurface priors improve returns and reduce dispersion. The team also outperforms a single agent given the same seven evidence slices.</p></article>
+      <article><h3>Spatio-temporal displacement</h3><p>Early injection supports high-connectivity pathways. Late cutbacks reduce water cycling. Equal-water counterfactuals and 3D flow diagnostics corroborate the mechanism.</p></article>
+      <article><h3>Low-cost robustness</h3><p>Runs complete in minutes across three language-model backbones. The schedules show positive mean gains across 60 economic regimes and retain about 56% of the nominal gain at a flat oil price.</p></article>
+    </div>
+  </div>
+</section>
+<section class="shell section-inner" id="benchmarks" aria-labelledby="benchmark-title">
+  <h2 id="benchmark-title">Norne benchmark leaderboard</h2>
+  <p class="lede">Compare verified economics, oil recovery and water use. Gaia-MAT increased cumulative oil by 11.63% while reducing injected water by 10.58% in the primary cohort.</p>
+  <div class="toolbar">
+    <label>Category <select id="category"><option value="all">All methods</option><option>Multi-Agent</option><option>Conventional</option><option>Archive</option><option>Surrogate</option></select></label>
+    <label>Sort by <select id="sort"><option value="npv">Mean ΔNPV₈ ↓</option><option value="oil">Oil increase ↓</option><option value="water">Water change ↑</option><option value="sims">Reported calls ↑</option></select></label>
+    <a href="assets/table2.csv" download>Download Table 2</a>
+  </div>
+  <p class="table-status" id="table-status" role="status"></p>
+  <div class="table-frame" tabindex="0" role="region" aria-label="Scrollable benchmark table">
+    <table aria-describedby="benchmark-note">
+      <thead><tr><th scope="col">Method</th><th scope="col">ΔNPV₈ (M US$)</th><th scope="col">Oil change</th><th scope="col">Water change</th><th scope="col">Calls</th></tr></thead>
+      <tbody id="benchmark-rows">
+<tr data-category="Multi-Agent" data-npv="+512.15" data-oil="+11.63" data-water="-10.58" data-sims="3" class="primary-result"><th scope="row"><button type="button" class="row-toggle" aria-expanded="false" aria-controls="bench-detail-11">Gaia-MAT (10 runs)<span aria-hidden="true">+</span></button></th><td>+512.15</td><td>+11.63%</td><td>−10.58%</td><td>3</td></tr>
+<tr class="benchmark-detail" id="bench-detail-11" hidden><td colspan="5"><p>The full seven-specialist team uses three OPM Flow simulations per run across ten primary repeats.</p><dl><div><dt>Median ΔNPV₈</dt><dd>+522.87</dd></div><div><dt>SD</dt><dd>29.94</dd></div><div><dt>IQR</dt><dd>17.66</dd></div></dl></td></tr>
+<tr data-category="Multi-Agent" data-npv="+507.94" data-oil="+10.61" data-water="-12.68" data-sims="3"><th scope="row"><button type="button" class="row-toggle" aria-expanded="false" aria-controls="bench-detail-10">Gaia-MAT without subsurface priors (10 runs)<span aria-hidden="true">+</span></button></th><td>+507.94</td><td>+10.61%</td><td>−12.68%</td><td>3</td></tr>
+<tr class="benchmark-detail" id="bench-detail-10" hidden><td colspan="5"><p>This team omits geophysical and geomechanical priors.</p><dl><div><dt>Median ΔNPV₈</dt><dd>+511.17</dd></div><div><dt>SD</dt><dd>20.28</dd></div><div><dt>IQR</dt><dd>34.37</dd></div></dl></td></tr>
+<tr data-category="Surrogate" data-npv="+448.64" data-oil="+20.83" data-water="+12.62" data-sims="3"><th scope="row"><button type="button" class="row-toggle" aria-expanded="false" aria-controls="bench-detail-8">Surrogate-assisted DE (5 seeds)<span aria-hidden="true">+</span></button></th><td>+448.64</td><td>+20.83%</td><td>+12.62%</td><td>3</td></tr>
+<tr class="benchmark-detail" id="bench-detail-8" hidden><td colspan="5"><p>Five independent DE seeds were evaluated with three full-physics simulations each.</p><dl><div><dt>Median ΔNPV₈</dt><dd>+448.07</dd></div><div><dt>SD</dt><dd>17.69</dd></div><div><dt>IQR</dt><dd>10.24</dd></div></dl></td></tr>
+<tr data-category="Archive" data-npv="+328.26" data-oil="+13.31" data-water="+9.09" data-sims="0"><th scope="row"><button type="button" class="row-toggle" aria-expanded="false" aria-controls="bench-detail-7">Training archive lookup<span aria-hidden="true">+</span></button></th><td>+328.26</td><td>+13.31%</td><td>+9.09%</td><td>0</td></tr>
+<tr class="benchmark-detail" id="bench-detail-7" hidden><td colspan="5"><p>Lookup selects the best jointly feasible case in the 7,400-case archive and uses no new simulations.</p><dl><div><dt>Median ΔNPV₈</dt><dd>+328.26</dd></div><div><dt>SD</dt><dd>—</dd></div><div><dt>IQR</dt><dd>—</dd></div></dl></td></tr>
+<tr data-category="Conventional" data-npv="+295.43" data-oil="+3.19" data-water="-12.97" data-sims="3"><th scope="row"><button type="button" class="row-toggle" aria-expanded="false" aria-controls="bench-detail-9">Reservoir-only agent (10 runs)<span aria-hidden="true">+</span></button></th><td>+295.43</td><td>+3.19%</td><td>−12.97%</td><td>3</td></tr>
+<tr class="benchmark-detail" id="bench-detail-9" hidden><td colspan="5"><p>The single agent specializes in reservoir engineering. The group provides a matched three-simulation comparator.</p><dl><div><dt>Median ΔNPV₈</dt><dd>+306.54</dd></div><div><dt>SD</dt><dd>63.66</dd></div><div><dt>IQR</dt><dd>63.80</dd></div></dl></td></tr>
+<tr data-category="Conventional" data-npv="+272.37" data-oil="+15.51" data-water="+19.88" data-sims="31"><th scope="row"><button type="button" class="row-toggle" aria-expanded="false" aria-controls="bench-detail-3">Stage-wise greedy (full sweep)<span aria-hidden="true">+</span></button></th><td>+272.37</td><td>+15.51%</td><td>+19.88%</td><td>31</td></tr>
+<tr class="benchmark-detail" id="bench-detail-3" hidden><td colspan="5"><p>The full stage-wise greedy search uses 31 simulation calls.</p><dl><div><dt>Median ΔNPV₈</dt><dd>+272.37</dd></div><div><dt>SD</dt><dd>—</dd></div><div><dt>IQR</dt><dd>—</dd></div></dl></td></tr>
+<tr data-category="Conventional" data-npv="+247.01" data-oil="+18.81" data-water="+24.43" data-sims="3"><th scope="row"><button type="button" class="row-toggle" aria-expanded="false" aria-controls="bench-detail-4">Random search (best of 3)<span aria-hidden="true">+</span></button></th><td>+247.01</td><td>+18.81%</td><td>+24.43%</td><td>3</td></tr>
+<tr class="benchmark-detail" id="bench-detail-4" hidden><td colspan="5"><p>This result is the best of three sampled schedules.</p><dl><div><dt>Median ΔNPV₈</dt><dd>+247.01</dd></div><div><dt>SD</dt><dd>—</dd></div><div><dt>IQR</dt><dd>—</dd></div></dl></td></tr>
+<tr data-category="Archive" data-npv="+201.95" data-oil="" data-water="" data-sims=""><th scope="row"><button type="button" class="row-toggle" aria-expanded="false" aria-controls="bench-detail-5">Non-agent pool (90th percentile)<span aria-hidden="true">+</span></button></th><td>+201.95</td><td>—</td><td>—</td><td>—</td></tr>
+<tr class="benchmark-detail" id="bench-detail-5" hidden><td colspan="5"><p>The reported economic value is the 90th percentile of the feasible non-agent pool.</p><dl><div><dt>Median ΔNPV₈</dt><dd>—</dd></div><div><dt>SD</dt><dd>—</dd></div><div><dt>IQR</dt><dd>—</dd></div></dl></td></tr>
+<tr data-category="Conventional" data-npv="+62.62" data-oil="+10.34" data-water="+19.62" data-sims="7"><th scope="row"><button type="button" class="row-toggle" aria-expanded="false" aria-controls="bench-detail-1">Uniform scaling (1D sweep)<span aria-hidden="true">+</span></button></th><td>+62.62</td><td>+10.34%</td><td>+19.62%</td><td>7</td></tr>
+<tr class="benchmark-detail" id="bench-detail-1" hidden><td colspan="5"><p>A one-dimensional sweep applies one common multiplier to all stage–well controls.</p><dl><div><dt>Median ΔNPV₈</dt><dd>+62.62</dd></div><div><dt>SD</dt><dd>—</dd></div><div><dt>IQR</dt><dd>—</dd></div></dl></td></tr>
+<tr data-category="Conventional" data-npv="+42.25" data-oil="+1.70" data-water="+1.55" data-sims="5"><th scope="row"><button type="button" class="row-toggle" aria-expanded="false" aria-controls="bench-detail-2">Stage-wise greedy (Stage 1)<span aria-hidden="true">+</span></button></th><td>+42.25</td><td>+1.70%</td><td>+1.55%</td><td>5</td></tr>
+<tr class="benchmark-detail" id="bench-detail-2" hidden><td colspan="5"><p>The first-stage search is limited to five simulation calls.</p><dl><div><dt>Median ΔNPV₈</dt><dd>+42.25</dd></div><div><dt>SD</dt><dd>—</dd></div><div><dt>IQR</dt><dd>—</dd></div></dl></td></tr>
+<tr data-category="Surrogate" data-npv="+26.69" data-oil="+1.29" data-water="+0.00" data-sims="41"><th scope="row"><button type="button" class="row-toggle" aria-expanded="false" aria-controls="bench-detail-6">Pure surrogate (10 finalists)<span aria-hidden="true">+</span></button></th><td>+26.69</td><td>+1.29%</td><td>+0.00%</td><td>41 total</td></tr>
+<tr class="benchmark-detail" id="bench-detail-6" hidden><td colspan="5"><p>Ten finalists were selected by the standalone surrogate. The 41-call figure is the reported total.</p><dl><div><dt>Median ΔNPV₈</dt><dd>+26.60</dd></div><div><dt>SD</dt><dd>5.57</dd></div><div><dt>IQR</dt><dd>4.40</dd></div></dl></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="small-note" id="benchmark-note">Results are relative to the historical schedule. Calls are per run unless marked “total”; the sort uses the reported count. The non-agent pool reports its 90th percentile. The reservoir-only single-agent run is grouped with comparators under Conventional.</p>
+</section>
+<section class="evidence" id="evidence" aria-labelledby="evidence-title">
+  <div class="shell section-inner">
+    <h2 id="evidence-title">Evidence from the Norne study</h2>
+    <p class="lede">Open any figure to inspect the full-resolution panels.</p>
+    <div class="gallery" aria-label="Figures 1–5">
+      <figure class="featured"><a class="zoom" href="assets/fig1.png" data-title="Figure 1. Gaia-MAT workflow"><img src="assets/fig1.png" alt="Architecture of the Gaia-MAT specialist, synthesis, screening and verification loop" loading="lazy"></a><figcaption><strong>Fig. 1 · Gaia-MAT workflow</strong><span>Specialist evidence and simulator feedback meet in one decision loop.</span><a href="assets/fig1_editable_carbon.pdf">Open the figure PDF</a></figcaption></figure>
+      <figure><a class="zoom" href="assets/fig2.png" data-title="Figure 2. Connectivity and economics"><img src="assets/fig2.png" alt="Well connectivity, oil-rate differences and NPV gains" loading="lazy"></a><figcaption><strong>Fig. 2 · Connectivity and economics</strong><span>Targeting connected wells improves verified gains.</span></figcaption></figure>
+      <figure><a class="zoom" href="assets/fig3.png" data-title="Figure 3. Injection timing and allocation"><img src="assets/fig3.png" alt="Timing and allocation of injection controls across the Norne well network" loading="lazy"></a><figcaption><strong>Fig. 3 · Timing and allocation</strong><span>Front-loading supports displacement while late cutbacks limit water cycling.</span></figcaption></figure>
+      <figure><a class="zoom" href="assets/fig4.png" data-title="Figure 4. Ablation and sensitivity"><img src="assets/fig4.png" alt="Ablation, round-by-round NPV gains and sensitivity across costs and caps" loading="lazy"></a><figcaption><strong>Fig. 4 · Ablation and sensitivity</strong><span>Role specialization produces higher and more consistent gains.</span></figcaption></figure>
+      <figure><a class="zoom" href="assets/fig5.png" data-title="Figure 5. Surrogate fidelity"><img src="assets/fig5.png" alt="Transformer surrogate prediction errors, well trajectories and rank parity" loading="lazy"></a><figcaption><strong>Fig. 5 · Surrogate fidelity</strong><span>The surrogate screens quickly. OPM Flow certifies accepted schedules.</span></figcaption></figure>
+    </div>
+  </div>
+  <dialog id="lightbox" aria-labelledby="lightbox-title">
+    <div class="lightbox-bar"><h3 id="lightbox-title">Figure viewer</h3><button id="previous" aria-label="Previous figure">‹</button><button id="next" aria-label="Next figure">›</button><button id="close-viewer" aria-label="Close figure viewer">×</button></div>
+    <div class="lightbox-image"><img id="enlarged" alt=""></div>
+    <a id="original-image" target="_blank" rel="noopener">Open full-resolution image</a>
+  </dialog>
+</section>
+<section class="shell section-inner" id="reproduce" aria-labelledby="reproduce-title">
+  <h2 id="reproduce-title">Reproduce the results</h2>
+  <p class="lede">Verify Table 2, reprice the archived OPM Flow trajectories and evaluate the embedded surrogate’s candidate rankings.</p>
+  <div class="tabs" role="tablist" aria-label="Reproduction paths">
+    <button type="button" role="tab" id="tab-github" aria-controls="panel-github" aria-selected="true">GitHub</button>
+    <button type="button" role="tab" id="tab-docker" aria-controls="panel-docker" aria-selected="false" tabindex="-1">Code Ocean Docker</button>
+    <button type="button" role="tab" id="tab-archive" aria-controls="panel-archive" aria-selected="false" tabindex="-1">Figshare Archive</button>
+  </div>
+  <div id="panel-github" role="tabpanel" aria-labelledby="tab-github" class="panel">
+    <div class="code-header"><h3>Run the repository verification</h3><button class="copy" data-copy="github-code">Copy</button></div>
+    <pre><code id="github-code">git clone https://github.com/YonganZhang/Gaia-MAT-Waterflood.git
+cd Gaia-MAT-Waterflood
+python3 -m venv .venv
+. .venv/bin/activate
+python -m pip install -r requirements.txt
+./code/run</code></pre>
+  </div>
+  <div id="panel-docker" role="tabpanel" aria-labelledby="tab-docker" class="panel" hidden>
+    <div class="code-header"><h3>Run the capsule without network access</h3><button class="copy" data-copy="docker-code">Copy</button></div>
+    <pre><code id="docker-code">curl -fLO https://yonganzhang.github.io/Gaia-MAT-Waterflood/assets/Gaia-MAT_Code_Ocean_capsule.zip
+unzip Gaia-MAT_Code_Ocean_capsule.zip -d gaia-capsule
+cd gaia-capsule
+docker build -t gaia-verification environment
+mkdir -p results
+docker run --rm --network none -v "$PWD/code:/code:ro" -v "$PWD/data:/data:ro" -v "$PWD/results:/results" gaia-verification /code/run</code></pre>
+  </div>
+  <div id="panel-archive" role="tabpanel" aria-labelledby="tab-archive" class="panel" hidden>
+    <div class="code-header"><h3>Verify the archived release checksum</h3><button class="copy" data-copy="archive-code">Copy</button></div>
+    <pre><code id="archive-code">curl -fLO https://yonganzhang.github.io/Gaia-MAT-Waterflood/assets/Figshare_Gaia-MAT_Dataset_and_Code_v1.zip
+sha256sum Figshare_Gaia-MAT_Dataset_and_Code_v1.zip</code></pre>
+    <p>Compare the result with the <a href="assets/figshare_metadata.json">release manifest</a>. Figshare DOI <a href="https://doi.org/10.6084/m9.figshare.35263435">10.6084/m9.figshare.35263435</a> is reserved for the draft deposit.</p>
+  </div>
+  <div id="citation" class="panel citation">
+    <div class="code-header"><h3>Cite Gaia-MAT</h3><button class="copy" data-copy="bibtex">Copy BibTeX</button></div>
+    <pre><code id="bibtex">@unpublished{zhang2026gaiamat,
   title = {Physics-guided multi-agent collaboration with Gaia-MAT for waterflooded reservoir development optimization},
-  author = {Yongan Zhang and Yitao Yu and Youzhuang Sun and An Gong and Yizheng Li and Yuntian Chen and Zhangxing Chen},
+  author = {Zhang, Yongan and Yu, Yitao and Sun, Youzhuang and Gong, An and Li, Yizheng and Chen, Yuntian and Chen, Zhangxing},
   year = {2026},
   note = {Manuscript}
-}</code></pre></section>
+}</code></pre>
+  </div>
+  <p id="clipboard-status" class="sr-only" role="status"></p>
+</section>
 </main>
-<footer><div class="wrap">Gaia-MAT research release · Norne benchmark · 2026</div></footer>
-<script>
-const input = document.querySelector('#filter');
-const rows = [...document.querySelectorAll('tbody tr')];
-input.addEventListener('input', () => {
-  const query = input.value.trim().toLowerCase();
-  rows.forEach(row => { row.hidden = !row.cells[0].textContent.toLowerCase().includes(query); });
-  document.querySelector('#match').textContent = rows.filter(row => !row.hidden).length + ' of ' + rows.length + ' methods';
-});
-</script>
-</body></html>
+<footer class="footer"><div class="shell">Gaia-MAT · Norne reservoir benchmark <a href="#top">Back to top</a></div></footer>
+</body>
+</html>
